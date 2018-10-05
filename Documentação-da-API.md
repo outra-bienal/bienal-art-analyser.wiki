@@ -97,9 +97,16 @@ Existem 3 tipos de integração com o serviço: reconhecimento de rostos, reconh
 - `"celebs"` - serializando os dados como [documentado na API da AWS](https://docs.aws.amazon.com/rekognition/latest/dg/API_RecognizeCelebrities.html)
 - `"labels"` - serializando os dados como [documentado na API da AWS](https://docs.aws.amazon.com/rekognition/latest/dg/API_DetectLabels.html)
 
+#### IBM Visual Recognition
+
+Integramos ao serviço de classificação e reconhecimento de faces da IBM. Para acessar os resultados da API, as chaves são: 
+
+- `"main"` - apenas um outro nome para a chave `images` como descripta na documentação da [API da IBM](https://www.ibm.com/watson/developercloud/visual-recognition/api/v3/curl.html?curl#get-classify)
+- `"faces"` - apenas um outro nome para a chave `images` como descripta na documentação da [API da IBM](https://www.ibm.com/watson/developercloud/visual-recognition/api/v3/curl.html?curl#get-detect-faces)
+
 #### Google Vision API
 
-Os dados disponíveis são:
+As chaves disponíveis são:
 
 - `"webDetection"`: como documentado na [API do Google](https://cloud.google.com/vision/docs/detecting-web)
 - `"textAnnotations"` e `"fullTextAnnotation"`: como documentado na [API do Google](https://cloud.google.com/vision/docs/detecting-fulltext)
