@@ -8,7 +8,17 @@ A API possui 2 endpoints únicos que só respondem a requisições HTTP por mét
 - `/api/collection/`
 - `/api/collection/<collection_id>/`
 
+## Coleções e imagens
+
+Existem duas entidades importantes nessa API: **Coleção** e **Imagem**. A coleção não é nada mais que um conjunto de imagens que foram analisadas. A imagem, por sua vez, guarda tanto os dados retornados pela API quanto as imagens que foram geradas por outras análises como o YOLO e o Facebook Detectron. Mais sobre o processo de gerar as análises pode ser encontrado [aqui](https://github.com/outra-bienal/bienal-art-analyser/wiki/Analisando-uma-cole%C3%A7%C3%A3o-de-imagens).
+
 ## Listando as coleções 
+
+Para listar as coleções, basta fazer uma requisição como a seguinte:
+
+```
+$ curl https://art-decoder.bienal.berinfontes.com/api/collection/?format=json
+```
 
 Você pode ver um exemplo de como os dados são retornados por essa requisição [neste link](https://art-decoder.bienal.berinfontes.com/api/collection/). A resposta válida será sempre uma **lista** com dados de uma coleção como o exemplo que segue:
 
@@ -30,3 +40,39 @@ Você pode ver um exemplo de como os dados são retornados por essa requisição
     },
 ]
 ```
+
+## Acessando uma coleção
+
+Para recuperar o resultado das análises para as imagens de uma coleção, basta fazer uma requisição como a seguinte:
+
+```
+$ curl https://art-decoder.bienal.berinfontes.com/api/collection/2/?format=json
+```
+
+Você pode ver um exemplo de como os dados são retornados por essa requisição [neste link](https://art-decoder.bienal.berinfontes.com/api/collection/11/). A resposta válida sempre apresentará alguns dados da coleção e uma lista na chave `images` com os dados do processamento.
+
+### Entendendo os resultados de uma imagem
+
+Dentro da lista de `images`, para cada elemento temos o seguinte:
+
+```
+{
+    "processed": true,
+    "image": "https://bienal-image-analyser.s3.amazonaws.com/base/presenteamador1.jpeg",
+    "yolo_image": "https://bienal-image-analyser.s3.amazonaws.com/yolo/presenteamador1.png",
+    "dense_cap_image": "https://bienal-image-analyser.s3.amazonaws.com/dense_cap/presenteamador1-741.png",
+    "dense_cap_full_image": "https://bienal-image-analyser.s3.amazonaws.com/dense_cap/full_presenteamador1-741.png",
+    "detectron_image": "https://bienal-image-analyser.s3.amazonaws.com/detectron/presenteamador1.png",
+    "amazonRekog": {},
+    "ibmwatson": {},
+    "googlecloud": {},
+    "microsoftazure": {},
+    "deepAi": {},
+    "clarifai": {},
+}
+```
+
+**Explicação dos dados**
+
+|      Chave     |  Tipo |  Descrição                    |  Exemplo  |
+|     `image`      |  URL  |  Link para a imagem original  |  [img](https://bienal-image-analyser.s3.amazonaws.com/base/presenteamador1.jpeg) |
