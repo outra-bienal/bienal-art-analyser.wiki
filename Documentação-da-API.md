@@ -74,5 +74,11 @@ Dentro da lista de `images`, para cada elemento temos o seguinte:
 
 **Explicação dos dados**
 
-|      Chave     |  Tipo |  Descrição                    |  Exemplo  |
-|     `image`      |  URL  |  Link para a imagem original  |  [img](https://bienal-image-analyser.s3.amazonaws.com/base/presenteamador1.jpeg) |
+|          Chave         | Tipo |                 Descrição                |                                           Exemplo                                           |
+|:----------------------:|:----:|:----------------------------------------:|:-------------------------------------------------------------------------------------------:|
+|         `image`        |  URL |        Link para a imagem original       |          [img](https://bienal-image-analyser.s3.amazonaws.com/base/Bienal10_12.jpg)         |
+|      `yolo_image`      |  URL |    Link para a imagem criada pelo YOLO   |            [img](https://bienal-image-analyser.s3.amazonaws.com/Bienal10_12.png)            |
+|    `detectron_image`   |  URL | Link para a imagem criada pelo Detectron |       [img](https://bienal-image-analyser.s3.amazonaws.com/detectron/Bienal10_12.png)       |
+|    `dense_cap_image`   |  URL |    Link para a imagem com 10 captions    |       [img](https://bienal-image-analyser.s3.amazonaws.com/dense_cap/Bienal10_12.jpg)       |
+| `dense_cap_full_image` |  URL | Link para a imagem com todos os captions | [img](ttps://bienal-image-analyser.s3.amazonaws.com/dense_cap/full_presenteamador1-741.png) |
+|                        |      |                                          |                                                                                             |
