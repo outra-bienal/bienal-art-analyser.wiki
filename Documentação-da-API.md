@@ -88,3 +88,12 @@ Dentro da lista de `images`, para cada elemento temos o seguinte:
 |    `microsoftazure`    |   JSON  | Resultados da integração com o [Azure Computer Vision](https://azure.microsoft.com/en-us/services/cognitive-services/computer-vision/) |                                      Mais detalhes aqui                                      |
 |        `deepAi`        |   JSON  |                                  Resultados da integração com o [DeepAI](https://www.deeplearning.ai/)                                 |                                      Mais detalhes aqui                                      |
 |       `clarifai`       |   JSON  |                                    Resultados da integração com o [Clarifai](https://clarifai.com/)                                    |                                      Mais detalhes aqui                                      |
+
+
+#### AWS Recokgnition
+
+Existem 3 tipos de integração com o serviço: reconhecimento de rostos, reconhecimentos de celebridades e reconhecimento de objetos (labels). Para cada tipo, existe uma chave equivalente guardada no dicionário que possui a resposta original da API da AWS. As chaves são:
+
+- `faces` - serializando os dados como [documentado na API da AWS](https://docs.aws.amazon.com/rekognition/latest/dg/API_DetectFaces.html)
+- `celebs` - serializando os dados como [documentado na API da AWS](https://docs.aws.amazon.com/rekognition/latest/dg/API_RecognizeCelebrities.html)
+- `labels` - serializando os dados como [documentado na API da AWS](https://docs.aws.amazon.com/rekognition/latest/dg/API_DetectLabels.html)
