@@ -125,3 +125,17 @@ Para esta integração, temos uma única chave chamada `"main"` que possui um ou
 - `"faces"`
 - `"categories"`
 - `"description"`
+
+#### DeepAI
+
+Do DeepAI, utilizamos somente a [API DenseCap](https://deepai.org/machine-learning-model/densecap). Os resultados estão disponíveis dentro da chave `DenseCap` de acordo com o [formato documentado pela API](https://deepai.org/api-docs/#densecap).
+
+#### Clarifai
+
+Utilizamos os modelos General, Moderation, NSFW, Celebrities e Demographics para extração de dados. Para cada modelo, armazenamos o resultado em uma chave própria. Os dados estão formatados como:
+
+- `"nsfw"` - JSON com os resultados retornados na chave `"data"` da [resposta orignial da API](https://clarifai.com/models/nsfw-image-recognition-model-e9576d86d2004ed1a38ba0cf39ecb4b1)
+- `"general"` - JSON com os resultados retornados na chave `"data"` da [resposta orignial da API](https://clarifai.com/models/general-image-recognition-model-aaa03c23b3724a16a56b629203edc62c) 
+- `"moderation"` - JSON com os resultados retornados na chave `"data"` da [resposta orignial da API](https://clarifai.com/models/moderation-image-recognition-model-d16f390eb32cad478c7ae150069bd2c6) 
+- `"celebrities"` - JSON com os resultados retornados na chave `"data"` da [resposta orignial da API](https://clarifai.com/models/celebrity-image-recognition-model-e466caa0619f444ab97497640cefc4dc) 
+- `"demographics"` - JSON com os resultados retornados na chave `"data"` da [resposta orignial da API](https://clarifai.com/models/demographics-image-recognition-model-c0c0ac362b03416da06ab3fa36fb58e3) 
