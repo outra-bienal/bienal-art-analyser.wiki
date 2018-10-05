@@ -114,3 +114,14 @@ As chaves disponíveis são:
 - `"cropHintsAnnotation"`: como documentado na [API do Google](https://cloud.google.com/vision/docs/detecting-crop-hints)
 - `"safeSearchAnnotation"`: como documentado na [API do Google](https://cloud.google.com/vision/docs/detecting-safe-search)
 - `"imagePropertiesAnnotation"`: como documentado na [API do Google](https://cloud.google.com/vision/docs/detecting-properties)
+
+#### Azure Computer Vision
+
+Para esta integração, temos uma única chave chamada `"main"` que possui um outro JSON com os resultados dos serviços como documentado na [API da Azure](https://westus.dev.cognitive.microsoft.com/docs/services/5adf991815e1060e6355ad44/operations/56f91f2e778daf14a499e1fa). Os dados e chaves disponíveis no JSON são:
+
+- `"tags"`
+- `"adult"`
+- `"color"`
+- `"faces"`
+- `"categories"`
+- `"description"`
