@@ -3,10 +3,11 @@
 Para estudarmos os dados resultantes das diversas análises, reutilizamos uma interface em frontend que está disponível em [testingdataviz.github.io/BienalArtDecoder/index.html](https://testingdataviz.github.io/BienalArtDecoder/index.html). Essa interface consome os de uma API pública que será documentada no restante dessa página. A API expõe seus dados como [Creative Commons Attribution-ShareAlike 
 4.0 International Public License](https://creativecommons.org/licenses/by-sa/4.0/legalcode). A API se encontra disponível em `https://art-decoder.bienal.berinfontes.com`.
 
-A API possui 2 endpoints únicos que só respondem a requisições HTTP por método `GET`. São eles:
+A API possui 3 endpoints únicos que só respondem a requisições HTTP por método `GET`. São eles:
 
 - `/api/collection/`
 - `/api/collection/<collection_id>/`
+- `/api/collection/<collection_id>/image/<image_id>/`
 
 ## Coleções e imagens
 
@@ -50,6 +51,16 @@ $ curl https://art-decoder.bienal.berinfontes.com/api/collection/2/?format=json
 ```
 
 Você pode ver um exemplo de como os dados são retornados por essa requisição [neste link](https://art-decoder.bienal.berinfontes.com/api/collection/11/). A resposta válida sempre apresentará alguns dados da coleção e uma lista na chave `images` com os dados do processamento.
+
+## Acessando uma única imagem
+
+Para recuperar o resultado de uma única imagem, basta fazer uma requisição como a seguinte:
+
+```
+$ curl https://art-decoder.bienal.berinfontes.com/api/collection/2/image/10/?format=json
+```
+
+Você pode ver um exemplo de como os dados são retornados por essa requisição [neste link](https://art-decoder.bienal.berinfontes.com/api/collection/11/image/741/). A resposta válida sempre apresentará alguns dados da coleção e uma lista na chave `images` com os dados do processamento.
 
 ### Entendendo os resultados de uma imagem
 
